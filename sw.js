@@ -1,5 +1,5 @@
 // Recompo: funciona sin conexión. Cada versión nueva de la app cambia VERSION y el móvil la descarga sola.
-const VERSION='20261222152600';
+const VERSION='20261222163557';
 const CORE='recompo-'+VERSION, LIBS='recompo-libs', FONTS='recompo-fonts';
 const PRECACHE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','vendor/zxing.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CORE).then(c=>c.addAll(PRECACHE)))});

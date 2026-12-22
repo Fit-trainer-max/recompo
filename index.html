@@ -978,7 +978,7 @@ SH.cday=s=>{const k=s.k,d=day(k),pl=plan(k),t=dayTotals(k),ses=sessions(d),has=d
    <p class="xs mut" style="margin:4px 0 0">Tu objetivo ese día era ${pl.k.toLocaleString('es')} kcal${has?` · ${t.k<=pl.k?'cumplido':'te pasaste '+r0(t.k-pl.k)}`:''}.</p></div>`})()}
   <button class="btn full pri" style="margin-top:8px" data-act="cdOpen">Abrir este día para registrar</button>`};
 // comida fuera o especial: estimaciones honestas sin tener que saber cantidades
-const OUT=[['casera_burger','Hamburguesa casera, comí el doble','Dos hamburguesas con sus patatas, en casa',1300,80],['casera_pizza','Pizza casera entera','Hecha en casa, toda para mí',1100,55],['casera_doble','Mi comida de siempre, pero el doble','Repetí plato',1000,60],['celebracion','Comida o cena de celebración','Navidad, cumpleaños, comida familiar larga',1500,60],['buffet','Buffet libre hasta llenarme','Cada vez distinto, se suele pasar de mil',1800,80],['menu','Menú del día','Primero, segundo, pan y postre o café',1000,45],['raciones','Cena de raciones o tapas','Para compartir, varias raciones',1100,45],['burger','Hamburguesería','Hamburguesa con patatas',1200,45],['pizza','Pizzería o italiano','Pizza o pasta entera',1100,40],['asiatico','Asiático o sushi','Wok, arroz, sushi variado',900,40],['kebab','Kebab o comida rápida','Durum, kebab, bocadillo grande',900,40],['bocata','Bocadillo y caña en el bar','Algo sencillo',600,30]];
+const OUT=[['casera_burger','Hamburguesa casera, comí el doble','Dos hamburguesas con sus patatas, en casa',1300,80],['casera_pizza','Pizza casera entera','Hecha en casa, toda para mí',1100,55],['casera_doble','Mi comida de siempre, pero el doble','Repetí plato',1000,60],['celebracion','Comida o cena de celebración','Navidad, cumpleaños, comida familiar larga',1500,60],['buffet','Buffet libre hasta llenarme','Cada vez distinto, se suele pasar de mil',1800,80],['menu','Menú del día','Primero, segundo, pan y postre o café',1000,45],['menu_ligero','Menú del día ligero','Ensalada o verdura, plancha, sin postre',750,50],['plancha','Carne o pescado a la plancha','Con patatas o guarnición, y pan',800,50],['combinado','Plato combinado','Huevo, filete, patatas fritas y ensalada',1000,45],['ensalada','Ensalada completa','Con atún, pollo o queso',600,30],['arroz','Paella o arroz','Una ración de restaurante',900,35],['raciones','Cena de raciones o tapas','Para compartir, varias raciones',1100,45],['burger','Hamburguesería','Hamburguesa con patatas',1200,45],['pizza','Pizzería o italiano','Pizza o pasta entera',1100,40],['asiatico','Asiático o sushi','Wok, arroz, sushi variado',900,40],['kebab','Kebab o comida rápida','Durum, kebab, bocadillo grande',900,40],['bocata','Bocadillo y caña en el bar','Algo sencillo',600,30]];
 SH.out=s=>{const o=OUT.find(x=>x[0]===s.t)||OUT[0],m=[.75,1,1.3][s.size],dr=s.dr;const kc=r0(o[3]*m+dr.cana*95+dr.tercio*140+dr.vino*125+dr.copa*230+dr.postre*350);
   return hd('Comida fuera o especial',stack.length>1)+`<p class="s mut">No hace falta saber cantidades: elige lo más parecido y la app pone una estimación. No será exacta, pero la tendencia de tu peso lo corrige con el tiempo.</p>
   ${OUT.map(x=>`<button class="li" data-act="outT" data-v="${x[0]}" style="${x[0]===s.t?'background:var(--soft);border-radius:12px;padding-left:10px':''}"><div class="sp"><div class="nm">${x[1]}</div><div class="xs mut">${x[2]}</div></div><span class="s b">~${x[3]}</span></button>`).join('')}
@@ -1178,7 +1178,8 @@ function stepFor(g){return g>=100?10:5}
 // ----- buscador para añadir -----
 SH.add=s=>{const ex=s.extraFor;return hd(ex?'Añadir extra':'Añadir a '+SLOT_N[s.slot].toLowerCase(),stack.length>1)+
   `<input placeholder="Busca: tostada, pollo, bizcocho…" value="${esc(s.q||'')}" data-in="addQ" id="addQ" aria-label="Buscar">
-  ${ex?'':`<div class="chips" style="margin-top:8px">${[['sug','Para ti'],['rec','Recetas'],['ali','Alimentos'],['fav','Favoritos']].map(([v,n])=>`<button class="chip ${s.tab===v?'on':''}" data-act="addTab" data-v="${v}">${n}</button>`).join('')}<button class="chip" data-act="out" data-slot="${s.slot}">Fuera o especial</button><button class="chip" data-act="quick">Rápido: kcal a mano</button></div>`}
+  ${ex?'':`<div class="chips" style="margin-top:8px">${[['sug','Para ti'],['rec','Recetas'],['ali','Alimentos'],['fav','Favoritos']].map(([v,n])=>`<button class="chip ${s.tab===v?'on':''}" data-act="addTab" data-v="${v}">${n}</button>`).join('')}<button class="chip" data-act="quick">Rápido: kcal a mano</button></div>`}
+  ${ex?'':`<button class="btn full" style="margin:8px 0 0;background:var(--soft)" data-act="out" data-slot="${s.slot}">🍽️ He comido fuera o algo especial</button>`}
   <div class="grid2" style="margin:6px 0"><label class="btn sm" for="scanIn">Escanear código</label><label class="btn sm" for="ocrIn">Foto de etiqueta</label></div>
   ${s.casa?'<p class="xs mut">Busca el plato más parecido a lo que han cocinado (lentejas, pollo guisado…). Luego ajusta la ración o pesa tu plato, y cambia el aceite si ves que lleva más.</p>':''}<div id="plist">${pickList(s)}</div>`};
 function pickList(s){const q=norm(s.q||'').trim(),ws=q.split(/\s+/),hit=n=>ws.every(w=>norm(n).includes(w));let h='';
@@ -1329,13 +1330,16 @@ A.calPaint=d=>{const cur=shiftOf(d.k);if(S.cal.days[d.k]===calPaint)delete S.cal
 A.cdShift=d=>{const k=topS().k;if(d.v)S.cal.days[k]=d.v;else delete S.cal.days[k];day(k,true);save();renderSheet(1);render()};
 A.cdSlot=d=>{const k=topS().k,dy=day(k,true);dy.off=dy.off||{};dy.off[d.v]=slotOnD(k,d.v);save();renderSheet(1);render()};
 A.cdOpen=()=>{curDay=topS().k;tab='hoy';stack=[];render();window.scrollTo(0,0)};
-A.out=d=>openS({type:'out',t:'celebracion',size:1,dr:{cana:0,tercio:0,vino:0,copa:0,postre:0},slot:d.slot||guessSlot()});
-A.outT=d=>{topS().t=d.v;renderSheet(1)};A.outS=d=>{topS().size=+d.v;renderSheet(1)};
+A.out=d=>openS({type:'out',t:'menu',treat:false,size:1,dr:{cana:0,tercio:0,vino:0,copa:0,postre:0},slot:d.slot||guessSlot()});
+const OUT_NOFREE=['menu','menu_ligero','plancha','combinado','ensalada','arroz','bocata'];
+A.outT=d=>{const s=topS();s.t=d.v;if(!s.treatTouched)s.treat=!OUT_NOFREE.includes(d.v);renderSheet(1)};A.outS=d=>{topS().size=+d.v;renderSheet(1)};
 A.outD=d=>{const s=topS();s.dr[d.f]=Math.max(0,s.dr[d.f]+ +d.v);renderSheet(1)};
 A.outSave=()=>{const s=topS(),o=OUT.find(x=>x[0]===s.t),m=[.75,1,1.3][s.size],dr=s.dr;const alc=dr.cana*95+dr.tercio*140+dr.vino*125+dr.copa*230,pos=dr.postre*350,food=o[3]*m;
-  const extras=[dr.cana&&dr.cana+' cañas',dr.tercio&&dr.tercio+' tercios',dr.vino&&dr.vino+' vinos',dr.copa&&dr.copa+' copas',dr.postre&&dr.postre+' postres'].filter(Boolean);
+  const pl=(n,a,b)=>n?n+' '+(n===1?a:b):'';const extras=[pl(dr.cana,'caña','cañas'),pl(dr.tercio,'tercio','tercios'),pl(dr.vino,'vino','vinos'),pl(dr.copa,'copa','copas'),pl(dr.postre,'postre','postres')].filter(Boolean);
   const e={id:uid(),kind:'q',name:o[1]+(s.size===0?' (me corté)':s.size===2?' (me pasé)':'')+(extras.length?' + '+extras.join(', '):''),k:r0(food+alc+pos),p:r0(o[4]*m),c:r0((food*.42+pos*.55)/4+alc*.1/4),f:r0((food*.38+pos*.4)/9),extras:[]};
-  if(s.treat!==false)e.treat=true;commitEntry({e,slot:s.slot});stack=[];render();toast('Apuntado: ~'+e.k+' kcal')};
+  if(s.treat!==false)e.treat=true;commitEntry({e,slot:s.slot});
+  {const pl=(S.menu&&S.menu.days&&S.menu.days[curDay]||{})[s.slot]||[];if(pl.length){const dy=day(curDay,true);dy.planNo=dy.planNo||{};pl.forEach((it,i)=>{const key=plannedKey(curDay,s.slot,i);if(!dy.entries.some(x=>x.plan===key))dy.planNo[key]=true})}}
+  save();stack=[];render();toast('Apuntado: ~'+e.k+' kcal')};
 A.toCal=()=>{tab='perfil';stack=[];render();const e=document.querySelector('#app details[data-k="cal"]');if(e){e.open=true;e.scrollIntoView()}};
 A.train=d=>{const dy=day(curDay,true);dy.train=d.v;dy.tk=TRAIN_DEF[d.v];delete dy.cardio;save();render()};
 A.tk=d=>{day(curDay,true).tk=+d.v;save();render()};
@@ -1460,7 +1464,7 @@ document.addEventListener('input',ev=>{const el=ev.target,k=el.dataset.in;if(!k)
   else if(k==='adj'){s.e.adj=s.e.adj||{};s.e.adj[el.dataset.f]=n>=0?n:0}
   else if(k==='saveDef'){s.saveDef=el.checked;return}
   else if(k==='cdSteps'){const dy=day(s.k,true);dy.steps=isNaN(n)||v===''?null:Math.max(0,Math.round(n));save();return}
-  else if(k==='outTreat'){s.treat=el.checked;return}
+  else if(k==='outTreat'){s.treat=el.checked;s.treatTouched=1;return}
   else if(k==='qn'){s.e.name=v;return}else if(k.startsWith('q_')){s.e[k.slice(2)]=v;$('#qerr').textContent='';return}else if(k==='qsave'){s.qsave=el.checked;return}
   else if(k==='rn'){s.r.name=v;$('#rerr').textContent='';return}else if(k==='rserv'){s.r.serv=n>0?n:1}else if(k==='rmin'){s.r.min=n||0;return}
   else if(k==='ring'){s.r.ings[+el.dataset.i].g=n>=0?n:0}else if(k==='rsteps'){s.r.steps=v.split('\n').map(x=>x.trim()).filter(Boolean);return}
